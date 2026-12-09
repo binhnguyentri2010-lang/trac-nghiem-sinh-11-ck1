@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#103832" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23103832'/%3E%3Cpath d='M5 17h5l2.5-6 4 12 2.5-6h8' stroke='%2395dcc4' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23d8a85e'/%3E%3C/svg%3E" />
+  <title>BIOSPHERE ATELIER — Ôn tập Sinh học 11 Cuối học kỳ I (2026–2027)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="lobby-shell">
+    <header class="poster-masthead">
+      <div class="masthead-bio-bg" aria-hidden="true">
+        <svg viewBox="0 0 1200 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 185 H320 L355 185 L378 102 L408 242 L434 152 L456 185 H1200" stroke="#95dcc4" stroke-width="1.6"/>
+          <path d="M0 218 C 200 130, 420 270, 660 190 C 860 125, 1020 230, 1200 180" stroke="#d8a85e" stroke-width="1.1"/>
+          <circle cx="990" cy="74" r="135" stroke="#95dcc4" stroke-width="0.9"/>
+          <circle cx="990" cy="74" r="215" stroke="#95dcc4" stroke-width="0.7"/>
+        </svg>
+      </div>
+
+      <div class="masthead-inner">
+        <div class="masthead-top-row">
+          <div class="monograph-mark">
+            <span class="monograph-dot" aria-hidden="true"></span>
+            <span>BIOSPHERE 11 · ÔN TẬP SINH HỌC 11 CUỐI HKI · THPT TRẦN HƯNG ĐẠO</span>
+          </div>
+          <div class="masthead-actions">
+            <button type="button" id="btn-theme-lobby" class="btn-masthead" aria-label="Đổi giao diện Sáng hoặc Tối">
+              <span>Tối</span>
+            </button>
+            <button type="button" id="btn-share-lobby" class="btn-masthead">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
+              </svg>
+              <span>Chia sẻ</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="masthead-grid">
+          <div>
+            <p class="poster-kicker">ATELIER SINH HỌC 11 · NH&nbsp;2026–2027</p>
+            <h1 class="poster-title">Bàn Soi <span class="accent-italic">Hô Hấp, Tiêu Hoá &amp; Tuần Hoàn</span> — Cuối Kỳ I</h1>
+            <p class="poster-subtitle">
+              Tách trọn vẹn <strong>54 câu hỏi</strong> từ đề cương cuối HKI Sinh học 11 thành <strong>4 bài độc lập</strong> (Bài 6, 8, 9, 10) và 1 đề tổng hợp. Đầy đủ 3 dạng: Nhiều lựa chọn, Đúng/Sai lũy tiến và Trả lời ngắn kèm 10 sơ đồ gốc soi phóng đại 3 mức.
+            </p>
+            <div class="masthead-kpi-strip">
+              <span class="kpi-pill"><strong>36</strong> Trắc nghiệm ABCD</span>
+              <span class="kpi-pill"><strong>6</strong> Đúng/Sai (24 ý)</span>
+              <span class="kpi-pill"><strong>12</strong> Trả lời ngắn</span>
+              <span class="kpi-pill"><strong>10</strong> Sơ đồ gốc HD</span>
+            </div>
+          </div>
+
+          <aside class="masthead-summary-panel" aria-label="Tiến độ riêng từng bài">
+            <div class="overall-stat-row">
+              <span class="overall-stat-label">Sổ theo dõi 4 bài độc lập</span>
+              <span class="overall-stat-badge">Tự động lưu</span>
+            </div>
+            <div class="independent-ledger-list" id="independent-ledger-list"></div>
+            <p class="overall-stat-caption" id="overall-stat-caption">
+              Mỗi bài lưu tiến độ và chấm điểm tách biệt ngay trên thiết bị của bạn.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <section class="plates-section" aria-labelledby="plates-heading">
+      <div class="plates-section-head">
+        <h2 id="plates-heading" class="plates-heading">Chọn 1 Trong 4 Bài Độc Lập Hoặc Đề Tổng Hợp</h2>
+        <p id="plates-note" class="plates-note">Bài 6 (12 câu) · Bài 8 (12 câu) · Bài 9 (12 câu) · Bài 10 (18 câu)</p>
+      </div>
+
+      <div id="specimen-plates-grid" class="specimen-plates-grid">
+        <noscript>Bạn vui lòng bật JavaScript để tải ngân hàng câu hỏi Sinh học 11.</noscript>
+      </div>
+    </section>
+
+    <footer class="lobby-footer-guide">
+      <div>
+        <strong>Bàn soi tập trung:</strong> Chọn <em>Tức thì</em> ngay trong bài để kiểm tra đáp án &amp; tô xanh nhận định đúng từng câu, hoặc <em>Trọn bài</em> với barem Đúng/Sai lũy tiến (0,10 – 0,25 – 0,50 – 1,00đ).
+      </div>
+      <div class="kbd-guide-group" aria-label="Phím tắt bàn phím máy tính">
+        <span>Phím tắt:</span>
+        <span class="kbd-chip">A–D / 1–4</span>
+        <span class="kbd-chip">← / →</span>
+        <span class="kbd-chip">Enter</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./quiz-data.js"></script>
+  <script src="./biosphere-core.js"></script>
+  <script src="./lobby.js"></script>
+</body>
+</html>
