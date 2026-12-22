@@ -340,11 +340,8 @@
           "partLabel": "Trả lời ngắn",
           "number": 2,
           "level": "VD",
-          "prompt": "Khi đưa que nến đang cháy vào bình",
-          "items": [
-            "(1) chứa hạt đang nảy mầm và bình",
-            "(2) chứa hạt đã luộc chết, hiện tượng được mô tả như hình dưới đây. Có bao nhiêu giải thích ĐÚNG?"
-          ],
+          "prompt": "Khi đưa que nến đang cháy vào bình (1) chứa hạt đang nảy mầm và bình (2) chứa hạt đã luộc chết, hiện tượng được mô tả như hình dưới đây. Có bao nhiêu giải thích ĐÚNG?",
+          "items": [],
           "images": [
             {
               "src": "assets/media/image4.png",
