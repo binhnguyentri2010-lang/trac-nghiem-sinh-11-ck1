@@ -1,0 +1,157 @@
+/* Lớp "thêm" cho 4 trang ôn thi. Chỉ có tác dụng khi html[data-them="1"], dùng lại đúng màu và chữ của từng trang. */
+
+/* màu mượn từ chính trang gốc */
+:root { --t-dung: var(--ok-solid); --t-sai: var(--bad-solid); --t-chon: var(--brass-bright, var(--gold)); --t-trong: color-mix(in srgb, currentColor 16%, transparent); --t-o: var(--surface-elevated); --t-vien: var(--rule-strong); --t-mo: var(--ease-spring, ease) }
+:root[data-mon=hoa] { --t-dung: var(--emerald-border); --t-sai: var(--ruby-border); --t-o: var(--surface-subtle); --t-vien: var(--border) }
+:root[data-mon=sinh] { --t-o: var(--surface); --t-vien: var(--rule) }
+:root[data-mon=ly], :root[data-mon=toan] { --t-dung: #4fb58a; --t-sai: #e07a72 }
+:root[data-mon=toan] { --t-chon: var(--gold) }
+:root:not([data-them="1"]) :is(.t-vach, .t-loang, .t-dau, .t-ban, .t-nhip, .t-cu, .t-moi, .t-ghi, .t-y, .t-cho, .t-hinh, .t-chu) { display: none }
+:root[data-them="1"] .t-an { display: none }
+:root:not([data-them="1"]) .t-xoa { text-decoration: none }
+
+/* ---- 1. vạch tiến độ thành bản đồ câu ---- */
+[data-them="1"] :is(.wave-progress-strip, .bio-progress-strip, .progress-vein-track, .top .rule) { position: relative; height: 6px; overflow: visible; background: none }
+[data-them="1"] :is(.wave-progress-fill, .bio-progress-fill, .progress-vein-fill, .vein-node, .top .rule > b) { visibility: hidden }
+[data-them="1"] .t-vach { position: absolute; inset: 0 }
+.t-vach u[hidden] { display: none }
+.t-vach i { position: absolute; inset: 1px 0 }
+.t-vach u { position: absolute; top: -1px; bottom: -1px; width: max(var(--w), 4px); border-radius: 3px; background: currentColor; box-shadow: 0 0 0 1.5px var(--navy, #162b42); transform-origin: 50% 100% }
+[data-mon=sinh] .t-vach u { box-shadow: 0 0 0 1.5px var(--surface) }
+[data-mon=hoa] .t-vach u { box-shadow: 0 0 0 1.5px var(--canvas) }
+
+/* ---- 2. chiều sâu: câu hỏi là tờ trên cùng của một tập, đáp án nhô nhẹ thay cho viền đậm ---- */
+[data-them="1"] :is(.question-card, .specimen-card, .runner article) { position: relative; animation: none; box-shadow: 0 7px 0 -4px var(--t-to2), 0 8px 0 -4px var(--t-vien2), 0 14px 0 -8px var(--t-to3), 0 15px 0 -8px var(--t-vien2), 0 26px 40px -22px rgba(12, 26, 42, .34) }
+:root { --t-to2: color-mix(in srgb, var(--surface, #fff) 82%, var(--bg, var(--canvas))); --t-to3: color-mix(in srgb, var(--surface, #fff) 58%, var(--bg, var(--canvas))); --t-vien2: var(--rule, var(--border)) }
+[data-them="1"] .t-cu { box-shadow: 0 26px 40px -22px rgba(12, 26, 42, .34); pointer-events: none; z-index: 0 }
+[data-them="1"] :is(.focus-main, .runner) { overflow-x: clip }
+[data-them="1"] :is(.mcq-opt-btn, .mcq-option, .mcq-opt, .opt) { position: relative; overflow: hidden; isolation: isolate }
+[data-them="1"]:is([data-mon=ly], [data-mon=toan]) :is(.mcq-opt-btn, .opt):not(.is-selected, .is-correct, .is-wrong, .picked, .right, .wrong) { border-color: var(--rule); box-shadow: 0 1px 2px rgba(15, 31, 50, .07), 0 5px 12px -8px rgba(15, 31, 50, .28) }
+[data-them="1"]:is([data-mon=ly], [data-mon=toan]) :is(.mcq-opt-key, .letter) { border-color: transparent }
+
+/* ---- 3. đáp lại ngón tay ---- */
+[data-them="1"] .t-loang { position: absolute; inset: -1px; z-index: -1; pointer-events: none }
+[data-them="1"] .t-dau { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; pointer-events: none; fill: none; stroke: var(--ok-solid, var(--emerald-ink)); overflow: hidden }
+[data-theme=dark] .t-dau { stroke: var(--ok, var(--emerald-ink)) }
+.t-dau rect { stroke-width: 2; stroke-dasharray: 1.01; animation: t-dung .72s cubic-bezier(.4, .1, .3, 1) both, t-tan .45s 1s both }
+.t-dau circle { fill: var(--brass-bright, var(--gold)); stroke: none; transform-box: fill-box; transform-origin: center; animation: t-cham .32s cubic-bezier(.3, 1.5, .5, 1) backwards, t-tan .45s 1s forwards }
+@keyframes t-dung { from { stroke-dashoffset: 1.01 } }
+@keyframes t-cham { from { transform: scale(0) } }
+@keyframes t-tan { to { opacity: 0 } }
+
+/* ---- 4. ra điểm: mỗi câu là một ô ---- */
+[data-them="1"] .t-ban { display: grid; grid-template-columns: repeat(auto-fit, minmax(12px, 1fr)); gap: 3px; margin: 14px 0 }
+.t-ban i { height: 15px; border-radius: 3px; background: var(--t-dung) }
+.t-ban .t-s { background: var(--t-sai) }
+.t-ban .t-b { background: var(--t-trong) }
+[data-mon=sinh] .t-ban { max-width: 460px; margin-inline: auto }
+[data-them="1"] :is(.results-big-score, .res-score-big, .score) { transform-origin: 0 60% }
+[data-them="1"] .res-score-big { transform-origin: 50% 60% }
+
+/* ---- 5. điện thoại: gọn khoảng trống để thấy đủ câu hỏi và 4 đáp án ---- */
+@media (max-width: 520px) {
+  [data-them="1"] .owner-top-strip--stage { padding-block: 0 }
+  [data-them="1"] .owner-top-strip--stage button.na-autograph { width: 80px; min-height: 34px; padding-block: 0 }
+  [data-them="1"] .topbar-inner { padding-block: 0 5px }
+  [data-them="1"] .stage-page .stage-subbar { margin-top: 8px; gap: 5px }
+  [data-them="1"] .stage-page .subbar-row { gap: 5px }
+  [data-them="1"] .focus-main { padding-top: 8px }
+  [data-them="1"] :is(.question-card, .specimen-card) { padding: 11px 14px 16px }
+  [data-them="1"] :is(.q-meta-bar, .specimen-card-head) { padding-bottom: 7px; margin-bottom: 9px }
+  [data-them="1"] .q-meta-row { margin-bottom: 9px }
+  [data-them="1"] :is(.q-stem, .question-stem) { margin-bottom: 12px; line-height: 1.56 }
+  [data-them="1"] :is(.mcq-options-list, .mcq-list, .choices) { gap: 8px }
+  [data-them="1"] :is(.mcq-opt-btn, .mcq-option, .mcq-opt) { min-height: 50px; padding: 9px 12px; line-height: 1.46 }
+}
+
+/* ---- 6. nền tối của Lý và Toán: thẻ tách khỏi nền, vẫn là xanh navy ---- */
+[data-them="1"][data-theme=dark]:is([data-mon=ly], [data-mon=toan]) { --bg: #0b1320; --bg-subtle: #14202f; --surface: #18283c; --surface-elevated: #20334b; --surface-tinted: #1c2d43; --rule: #2d425b; --rule-strong: #47607d }
+
+/* ---- 7. trang chính có nhịp riêng của môn ---- */
+@media (prefers-reduced-motion: no-preference) {
+  /* sóng dừng */
+  [data-them="1"][data-mon=ly] .masthead-wave-bg path { transform-origin: 50% 160px; animation: t-dung-song 5.5s ease-in-out infinite alternate }
+  [data-them="1"][data-mon=ly] .masthead-wave-bg path:nth-child(2) { transform-origin: 50% 190px; animation-duration: 7.5s }
+  @keyframes t-dung-song { from { transform: scaleY(1) } to { transform: scaleY(-1) } }
+  [data-them="1"][data-mon=ly] .masthead-wave-bg circle { transform-box: fill-box; transform-origin: center; animation: t-lan 6s linear infinite }
+  [data-them="1"][data-mon=ly] .masthead-wave-bg circle:last-child { animation-delay: -3s }
+  @keyframes t-lan { from { transform: scale(.35); opacity: 0 } 25% { opacity: 1 } to { transform: scale(1.5); opacity: 0 } }
+  /* nhịp tim */
+  [data-them="1"][data-mon=sinh] .t-nhip { stroke: #d6fff0; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .09 1; animation: t-tim-dai 3.4s linear infinite }
+  @keyframes t-tim-dai { from { stroke-dashoffset: .09 } to { stroke-dashoffset: -1 } }
+  /* đèn sáng dần */
+  [data-them="1"][data-mon=hoa] .masthead-art-layer img { transform-origin: 72% 50%; animation: t-gan 16s ease-in-out infinite alternate }
+  @keyframes t-gan { to { transform: scale(1.09) } }
+  /* hình không gian tự dựng nét */
+  [data-them="1"][data-mon=toan] .t-net { stroke-dasharray: 1.01; animation: t-dung 1.9s .15s cubic-bezier(.4, .1, .2, 1) backwards }
+}
+@media (prefers-reduced-motion: reduce) { .t-nhip { display: none } }
+
+/* ---- 8. vá đề ---- */
+.t-xoa { opacity: .62; text-decoration: line-through 1.5px }
+.t-moi { padding: 0 .3em; border-radius: 5px; background: var(--brass-soft, var(--accent-soft)); color: var(--brass, var(--ink)); font-weight: 700; text-decoration: none }
+.t-ghi { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: var(--surface-tinted, var(--surface-subtle)); color: var(--ink-secondary, var(--ink)); font-size: 14px; line-height: 1.5 }
+.t-ghi > b { display: block; color: var(--accent, var(--ink)) }
+.t-ghi.t-va > b { color: var(--ok, var(--emerald-ink)) }
+.t-ghi:is(.t-thieu, .t-ngo) > b { color: var(--warn, var(--brass)) }
+:is(.verdict-banner, .feedback-banner) + .t-ghi { margin-top: 12px }
+.t-y { flex-basis: 100%; grid-column: 1 / -1; margin-top: 6px; color: var(--warn, var(--brass)); font-size: 13px; font-weight: 650 }
+.t-bang { width: 100%; margin-bottom: 10px; border-collapse: collapse; font-size: 14px }
+.t-bang caption { padding-bottom: 4px; text-align: left; font-weight: 700 }
+.t-bang :is(th, td) { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top }
+.t-thang { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-bottom: 10px; text-align: center; font-size: 12px; line-height: 1.2 }
+.t-thang > :is(i, b) { display: grid; place-items: center; min-height: 44px; padding: 2px; border-radius: 5px; background: var(--surface); font-style: normal; overflow-wrap: anywhere }
+.t-thang > b { background: var(--navy-soft); color: #fff; font-size: 17px }
+.t-thang > small { grid-column: 1 / -1; text-align: right; font-size: 12px }
+
+/* ---- 9. hình động theo đề ---- */
+.t-cho { margin: 12px 0 0; color: var(--ink-muted); font-size: 13.5px }
+.t-hinh { scroll-margin: 104px 0 96px; margin: 14px 0; overflow: hidden; border-radius: 14px; background: #0f2034; color: #eef4fa; font-size: 14px }
+.t-hinh figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 11px 14px 9px }
+.t-hinh figcaption span, .t-hinh p, .t-hinh dt { color: #a9bfd6 }
+.t-hinh canvas { display: block; width: 100%; background: #0f2034 }
+.t-hinh dl { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 10px 14px 2px }
+.t-hinh dt { font-size: 12.5px }
+.t-hinh dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums }
+.t-truot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 2px 20px; padding: 8px 14px 0 }
+.t-truot label { display: grid; grid-template-columns: 1fr auto; align-items: center }
+.t-truot output { font-weight: 700; font-variant-numeric: tabular-nums }
+.t-truot input { grid-column: 1 / -1; width: 100%; height: 40px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: grab; touch-action: pan-y }
+.t-truot input::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #e3bb7d var(--p, 50%), #35506d 0) }
+.t-truot input::-moz-range-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #e3bb7d var(--p, 50%), #35506d 0) }
+.t-truot input::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9.5px; border: 0; border-radius: 50%; background: #f7e3c0; box-shadow: 0 2px 6px #0006; -webkit-appearance: none }
+.t-truot input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #f7e3c0; box-shadow: 0 2px 6px #0006 }
+.t-truot input:focus-visible { outline: 2px solid #e3bb7d; border-radius: 6px }
+.t-hinh p { margin: 4px 0 0; padding: 0 14px 12px; font-size: 13.5px; line-height: 1.5 }
+.t-hinh .t-lai { min-height: 44px; margin: -6px 0 6px; padding: 0 14px; border: 0; background: none; color: #e3bb7d; font: inherit; font-weight: 650; cursor: pointer }
+.t-chon { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 14px }
+.t-chon button { min-height: 44px; border: 0; border-radius: 10px; background: #1d3450; color: #a9bfd6; font: inherit; font-weight: 650; cursor: pointer }
+.t-chon [aria-pressed=true] { background: #e3bb7d; color: #152131 }
+
+/* ---- 10. lời giải từng bước trên hình ---- */
+.t-hinh [hidden] { display: none }
+.solution-card .t-hinh { margin: 4px 0 6px }
+.t-buoc { display: grid; gap: 4px; margin: 0; padding: 10px 8px 4px; list-style: none }
+.t-buoc li { margin: 0; border-radius: 10px }
+.t-buoc li:has([aria-expanded=true]) { background: #1d3450 }
+.t-buoc button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 4px 8px; border: 0; background: none; color: #c6d6e6; font: inherit; font-size: 15px; font-weight: 650; text-align: left; cursor: pointer }
+.t-buoc i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2a4564; color: #dbe7f2; font-size: 13px; font-style: normal; font-weight: 700 }
+.t-buoc [aria-expanded=true] { color: #fff }
+.t-buoc [aria-expanded=true] i { background: #e3bb7d; color: #152131 }
+.t-ct { display: inline-block; white-space: nowrap }
+.t-buoc div { padding: 0 10px 13px 14px; font-size: 15px; line-height: 1.75; color: #e3ecf5 }
+.t-hinh :focus-visible { outline: 2px solid #e3bb7d; outline-offset: -2px }
+.t-hinh .t-keo { margin: 0 0 6px 6px }
+.t-chu { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--accent, var(--ink)); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer }
+@media (min-width: 600px) { .t-buoc div { padding-left: 44px } }
+/* màn hình thấp: hình dính ở trên khi đọc các bước */
+.t-tung { overflow: clip }
+.t-tung canvas { position: sticky; top: 91px; z-index: 1 }
+.t-buoc button { scroll-margin: 340px 0 90px }
+
+/* Hoá: mục Đúng/Sai riêng */
+html:not([data-them="1"]) .t-ds { display: none }
+@media (min-width: 680px) { .t-ds .specimen-plate { flex-direction: row } .t-ds .plate-media { flex: 0 0 42%; aspect-ratio: auto; min-height: 252px } .t-ds .plate-media img { position: absolute; inset: 0 } .t-ds .plate-body { padding: 22px 24px } .t-ds .plate-title { font-size: 1.45rem } }
+[data-lesson-id="dung-sai"] :is([data-jump-part="mcq"], .vein-node, .drawer-part-group:first-child:not(:last-child), .results-metrics-grid > :nth-child(3)) { display: none }
+@media (max-width: 679px) { [data-lesson-id="dung-sai"] .results-metrics-grid > :last-child { grid-column: 1 / -1 } }
+@media (min-width: 680px) { [data-lesson-id="dung-sai"] .results-metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) } }

@@ -1,0 +1,20 @@
+/* Rê chuột vào thẻ và đáp án: đi cùng re.js, chỉ có tác dụng khi html[data-them="1"] */
+[data-them="1"] {
+  .t-re { position: relative; --tia: #e8962e }
+  .t-re:is(.specimen-plate, .plate, .equations-promo) { transform: perspective(1100px) rotateX(calc(var(--ry) * var(--rw) * -4.5deg)) rotateY(calc(var(--rx) * var(--rw) * 5.5deg)) translateY(calc(var(--rn) * -5px)); border-color: transparent; box-shadow: calc(var(--rx) * -10px) calc(18px - var(--ry) * 8px) 38px -16px rgba(12, 26, 42, calc(var(--rn) * .42)), var(--shadow-sm); transition: none; will-change: transform; z-index: 1 }
+  .t-tia { position: absolute; inset: -1px; z-index: 4; padding: 2.5px; border-radius: inherit; pointer-events: none; opacity: var(--rn); background: radial-gradient(260px circle at var(--mx) var(--my), #ffd79a, var(--tia) 38%, color-mix(in srgb, var(--tia) 34%, transparent) 72%, color-mix(in srgb, var(--tia) 16%, transparent)); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) }
+  /* vệt sáng trên mặt thẻ, sáng dần về phía con trỏ */
+  .t-re:is(.specimen-plate, .plate, .equations-promo) { background-image: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 190, 110, calc(var(--rn) * .2)), transparent 70%) }
+  .t-re:is(.mcq-opt-btn, .mcq-option, .mcq-opt, .opt) .t-tia { inset: 0; padding: 1.5px; background: radial-gradient(150px circle at var(--mx) var(--my), var(--tia), transparent 75%) }
+  /* ảnh trượt ngược chiều con trỏ, nhãn trượt cùng chiều */
+  .t-re :is(.plate-media img, .plate-illustration > *, .diagram svg) { transform: translate(calc(var(--rx) * -9px), calc(var(--ry) * -7px)) scale(calc(1 + var(--rn) * .065)); transition: none }
+  .t-re :is(.plate-media-badges, .plate-media-footer) { transform: translate(calc(var(--rx) * 4px), calc(var(--ry) * 3px)) }
+  :is(.specimen-plate, .plate):active { scale: .988 }
+  :is(.specimen-plate, .plate) { transition: transform .2s, border-color .2s, box-shadow .2s, scale .16s }
+  .t-re :is(.plate-media, .plate-illustration, .diagram) { position: relative; overflow: hidden }
+  .t-re :is(.plate-media, .plate-illustration, .diagram)::before { content: ""; position: absolute; z-index: 2; inset: -40%; opacity: calc(var(--rn) * .5); pointer-events: none; background: linear-gradient(115deg, transparent 44%, #fff6 49%, #fff9 51%, transparent 57%); transform: translate(calc(var(--rx) * 34%), calc(var(--ry) * 12%)) }
+  /* trang ngoài: ô đứng yên, vật bên trong mới động */
+  .grid .t-re { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 196, 120, calc(var(--rn) * .3)), transparent 70%) }
+  .grid .t-re .t-tia { inset: 0 }
+  .grid .t-re .n-anh > * { translate: calc(var(--rx) * -10px) calc(var(--ry) * -7px); }
+}
