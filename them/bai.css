@@ -1,0 +1,23 @@
+/* Trang chọn bài theo bố cục trang Hoá, màu của từng môn. Tắt lớp (Gốc) thì thẻ gốc hiện lại y nguyên. */
+:root:not([data-them="1"]) .b-anh { display: none }
+[data-them="1"] {
+  & :is(.specimen-plate, .plate):has(> .b-anh) { padding: 0; overflow: hidden; gap: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch }
+  & .b-anh { --s: 9, 28, 48; position: relative; flex: none; aspect-ratio: 5 / 3; overflow: hidden; background: rgb(var(--s)) }
+  &[data-mon=sinh] .b-anh { --s: 6, 40, 33 }
+  & .specimen-plate .plate-media { cursor: pointer }
+  & .b-anh img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .52s cubic-bezier(.2, .7, .2, 1) }
+  & .b-anh::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(var(--s), .3), transparent 34%, transparent 62%, rgba(var(--s), .78)) }
+  & :is(.plate-media-badges, .plate-media-footer) { position: absolute; z-index: 2; inset: 12px 12px auto; display: flex; align-items: center; justify-content: space-between; gap: 8px }
+  & .b-anh .plate-media-footer { inset: auto 14px 11px; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.3 }
+  & .b-anh .b-dem { color: #ffdf9e; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap }
+  & .b-anh :is(.b-nhan, .b-phu) { padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 750; line-height: 1.25; white-space: nowrap }
+  & .b-anh .b-nhan { background: rgba(var(--s), .88); color: #ffdf9e; letter-spacing: .05em }
+  & .b-anh .b-phu { background: #fffaf0ee; color: rgb(var(--s)) }
+  /* Lý, Sinh: phần chữ dưới ảnh */
+  & .specimen-plate:has(> .b-anh) { & :is(.plate-header, .plate-illustration) { display: none } & .plate-top-group { padding: 16px 18px 0 } & .plate-bottom-group { margin-top: auto; padding: 12px 18px 18px } }
+  /* Toán */
+  & .plate:has(> .b-anh) { & > .row:not(.start), & > .diagram, & > p { display: none } & > h3 { margin: 15px 18px 12px } & > .start { margin: auto 18px 0; padding-bottom: 14px } }
+}
+/* đề tổng hợp của Sinh nằm ngang khi có chỗ */
+@media (min-width: 700px) { [data-them="1"] .specimen-plate.is-full-deck:has(> .b-anh) { display: grid; grid-template: 1fr auto / minmax(0, 1fr) minmax(0, 1fr); & > .b-anh { grid-row: 1 / 3 } & > :not(.b-anh) { grid-column: 2 } & .plate-top-group { padding-top: 24px } } }
+@media (hover: hover) { [data-them="1"] :is(.specimen-plate, .plate):hover .b-anh img { transform: scale(1.045) } }
