@@ -75,9 +75,9 @@
   }
   // dấu khi chọn đúng
   function dauMon(b) {
-    const w = b.offsetWidth, h = b.offsetHeight;
+    const w = b.clientWidth, h = b.clientHeight; // đúng bằng khung của .t-dau (không tính viền), lệch là nét bị thu nhỏ vào trong
     // nét bút dựng hình chạy quanh khung rồi chấm bốn đỉnh, như bên Toán, ở cả bốn môn
-    const svg = `<rect x="1" y="1" width="${w - 6}" height="${h - 6}" rx="9" pathLength="1"/>` + [[5, 5], [w - 9, 5], [w - 9, h - 9], [5, h - 9]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3.4" style="animation-delay:${120 + i * 150}ms"/>`).join('');
+    const svg = `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="9" pathLength="1"/>` + [[5, 5], [w - 9, 5], [w - 9, h - 9], [5, h - 9]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3.4" style="animation-delay:${120 + i * 150}ms"/>`).join('');
     b.insertAdjacentHTML('beforeend', `<svg class="t-dau" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${svg}</svg>`);
     const s = b.lastElementChild; Promise.allSettled(s.getAnimations({ subtree: true }).map(a => a.finished)).then(() => s.remove());
   }
