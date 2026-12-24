@@ -11,7 +11,6 @@ window.VA_DE = {
     'bai-12-tf-012': { loai: 'thieu', y: 'bcd', ghi: 'Đề trên trang thiếu giá trị bước sóng. Mình tìm không ra bản gốc nên để trống.', sau: 'Đáp án đang có chỉ khớp khi bước sóng là 0,76 μm, suy ngược từ ý c và ý d.' },
     'bai-12-tf-004': { loai: 'ngo', y: 'b', sau: 'Số a = 0,2 mm có thể in nhầm. Phần I câu 34 (trang 55) cùng D = 1,20 m, λ = 600 nm và ghi a = 2,00 mm, tính ra đúng khoảng vân 0,36 mm. Nếu a = 2 mm thì ý b thành Đúng. Mình giữ số và đáp án như trên trang.' },
     'bai-12-tf-011': { loai: 'ngo', y: 'b', sau: 'Số a = 0,2 mm có thể in nhầm như câu 4. Nếu a = 2 mm thì λ = 0,6 μm và ý b thành Đúng. Mình giữ số và đáp án như trên trang.' },
-    'bai-11-tf-013': { loai: 'ngo', y: 'c', sau: 'Ý c đang chấm Đúng nhưng nhiều khả năng là Sai: Bảng 11.1 sách Kết nối tri thức mà VietJack chép lại ghi tia tử ngoại từ 10 nm đến 400 nm. Bạn mở sách trang 47 để chốt.' },
     'bai-11-tf-005': { loai: 'ngo', y: 'c', sau: 'Ý c tuỳ cách hiểu. Điện thoại có micro và loa nên thu và phát sóng âm, hiểu vậy thì là Đúng. Đáp án đang có chấm Sai vì xét sóng vô tuyến.' },
     'bai-12-tf-022': { loai: 'ngo', y: 'b', sau: 'Ý b đúng nếu nói về giao thoa ánh sáng. Đáp án đang có chấm Sai vì xét sóng nước.' },
     'bai-11-mcq-034': { loai: 'ngo', sau: 'Cả 4 phương án gần như đều đúng. A là câu viết lỏng nhất nên được chọn.' },
